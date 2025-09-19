@@ -1,0 +1,29 @@
+!DOCTYPE html
+html lang=en
+head
+  meta charset=UTF-8
+  titleUser Login - Pylon Chat Demotitle
+head
+body
+  h1Enter Your Detailsh1
+  form id=userForm
+    label for=nameFull Namelabelbr
+    input type=text id=name name=name requiredbrbr
+    label for=emailEmaillabelbr
+    input type=email id=email name=email requiredbrbr
+    label for=avatarProfile Image URL (optional)labelbr
+    input type=text id=avatar name=avatarbrbr
+    button type=submitStart Chatbutton
+  form
+  script
+    document.getElementById('userForm').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const avatar = document.getElementById('avatar').value;
+      localStorage.setItem('pylon-user', JSON.stringify({ name, email, avatar }));
+      window.location.href = 'chat.html';
+    }
+  script
+body
+html
